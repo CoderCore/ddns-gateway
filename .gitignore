@@ -1,0 +1,16 @@
+# 含真实 AK/SK 和 token,绝不进版本库
+/ddns-gateway.ini
+/*.env
+
+# 编译产物(二进制不上传)
+/ddns-gateway
+/ddns-gateway-linux
+
+# Go 构建缓存 / 模块缓存
+/gopath/
+/.gopath/
+/.gocache/
+
+# 其他
+/.workbuddy/
+.DS_Store

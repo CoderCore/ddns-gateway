@@ -1,0 +1,20 @@
+[Unit]
+Description=ddns-gateway (IP echo + Aliyun DDNS)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/ddns-gateway
+# 配置默认读 /usr/local/bin/ddns-gateway.ini(可执行文件同目录,chmod 600)
+# 想放到 /etc 下就用 -config 指定(程序不读环境变量):
+#ExecStart=/usr/local/bin/ddns-gateway -config /etc/ddns-gateway/ddns-gateway.ini
+Restart=on-failure
+RestartSec=3
+# 加固
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

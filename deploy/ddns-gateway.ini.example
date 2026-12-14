@@ -1,0 +1,23 @@
+# ddns-gateway 配置文件(INI 格式)
+# 默认查找顺序: -config 参数 > 可执行文件同目录 > 当前工作目录
+#
+# 安装示例:
+#   sudo install -D -m 600 deploy/ddns-gateway.ini.example /usr/local/bin/ddns-gateway.ini
+#   sudo vi /usr/local/bin/ddns-gateway.ini     # 填入真实 AK/SK/token
+#
+# 注意: 程序只读本文件,不再读取任何环境变量。改完配置需重启进程。
+
+[server]
+# 监听地址。前面挂 Caddy/nginx 反代时绑定回环更安全:
+listen = 127.0.0.1:8080
+
+[aliyun]
+# 阿里云 AccessKey,建议用 RAM 子账号只授予 DNS 相关权限(如 AliyunDNSFullAccess 收窄版)
+access_key_id     = LTAIxxxxxxxxxxxx
+access_key_secret = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+# 一般不用改
+endpoint = alidns.aliyuncs.com
+
+[auth]
+# /ddns 接口的共享 token,生成方式: openssl rand -hex 32
+token = xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx

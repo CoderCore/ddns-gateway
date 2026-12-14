@@ -1,0 +1,5 @@
+# 全局 Caddyfile 追加(或独立 Caddyfile 放 /etc/caddy/Caddyfile)
+# 自动 HTTPS + 反代到本机 ddns-gateway
+ddns.example.com {
+    reverse_proxy 127.0.0.1:8080
+}
